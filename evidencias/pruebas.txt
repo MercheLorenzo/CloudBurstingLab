@@ -1,0 +1,24 @@
+PASS: HTML servido por gateway
+PASS: Normal: HTTP 200 y nube privada
+PASS: Estado inicial sin bursting
+PASS: Reset
+PASS: Pico: 3 privadas + 5 publicas, 8 HTTP 200
+PASS: Evento de activacion y modo bursting
+PASS: Retorno automatico y evento de fin
+PASS: Siguiente solicitud privada
+PASS: Contabilidad tras pico
+PASS: Desactivar bursting
+PASS: Sin bursting: 3 HTTP 200 + 5 HTTP 503
+PASS: Sobrecarga: 11 HTTP 200 + 5 HTTP 503
+PASS: Contabilidad tras sobrecarga
+PASS: Generador admite pico
+PASS: Segundo generador bloqueado
+PASS: Reset bloqueado durante carga
+PASS: Generador HTTP real: 24 recibidas, 24 completadas
+PASS: Historial de trafico disponible
+PASS: Entrada invalida rechazada
+PASS: Arranque generador para detencion
+PASS: Solicitud de detencion
+PASS: Detencion anticipada
+PASS: Backend no disponible: HTTP 502
+RESULTADO: todas las comprobaciones superadas.

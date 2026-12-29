@@ -1,0 +1,6 @@
+Cloud bursting en directo
+1.1 Normal	1 × 1	1	0	1	0	0 Prioridad privada
+7.3 Sin ampliación	6 × 8	18	0	18	30	0 Solo privada
+17.2 Con ampliación	6 × 8	18	30	48	0	0 Retorno confirmado
+27.3 Sobrecarga	6 × 16	18	48	66	30	0 Retorno confirmado
+Cloud Bursting Lab OK

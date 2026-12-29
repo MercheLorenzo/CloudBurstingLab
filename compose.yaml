@@ -1,0 +1,51 @@
+name: cloud-bursting-lab
+x-worker: &worker
+  build: .
+  command: ["python", "worker.py"]
+  healthcheck:
+    test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health',timeout=2)"]
+    interval: 3s
+    timeout: 3s
+    retries: 10
+  restart: "no"
+services:
+  private:
+    <<: *worker
+    environment:
+      CLOUD: private
+      CAPACITY: ${PRIVATE_CAPACITY:-3}
+      WORK_SECONDS: ${WORK_SECONDS:-0.75}
+    networks: [private_net]
+  public:
+    <<: *worker
+    environment:
+      CLOUD: public
+      CAPACITY: ${PUBLIC_CAPACITY:-8}
+      WORK_SECONDS: ${WORK_SECONDS:-0.75}
+    networks: [public_net]
+  gateway:
+    build: .
+    environment:
+      PRIVATE_CAPACITY: ${PRIVATE_CAPACITY:-3}
+      PUBLIC_CAPACITY: ${PUBLIC_CAPACITY:-8}
+      COOLDOWN_SECONDS: ${COOLDOWN_SECONDS:-4}
+      LOW_WATERMARK: ${LOW_WATERMARK:-1}
+    ports:
+      - "127.0.0.1:${HOST_PORT:-8080}:8080"
+    networks: [private_net, public_net]
+    depends_on:
+      private:
+        condition: service_healthy
+      public:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/health',timeout=2)"]
+      interval: 3s
+      timeout: 3s
+      retries: 10
+networks:
+  private_net:
+    internal: true
+  public_net:
+    # Separate bridge represents the external cloud; only the gateway is published.
+    driver: bridge

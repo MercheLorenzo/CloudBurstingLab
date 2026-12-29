@@ -1,0 +1,12 @@
+.git
+.env
+__pycache__
+*.pyc
+docs/
+tests/
+README.md
+evidencias/
+mediciones_*/
+iniciar.py
+medir.py
+verificar.py

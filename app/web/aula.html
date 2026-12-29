@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cloud bursting en directo</title><link rel="stylesheet" href="/aula.css"><script defer src="/aula.js"></script></head>
+<body><main>
+<header><h1>Cloud bursting en directo</h1><a href="/">Panel completo</a></header>
+<p id="info">Dos entornos emulados en el mismo equipo. Cada plaza atiende una petición a la vez.</p>
+<nav aria-label="Escenarios">
+<button disabled>1. Normal</button><button disabled>2. Sin ampliación</button><button disabled>3. Con ampliación</button><button disabled>4. Sobrecarga</button></nav>
+<section id="live"><div class="state"><strong id="estado" aria-live="polite">Conectando…</strong><span id="tanda">Sin carga</span></div>
+<div class="line"><b>Privada</b><div id="private" class="slots"></div><strong id="pA"></strong></div>
+<div class="line"><b>Pública</b><div id="public" class="slots"></div><strong id="uA"></strong></div>
+</section>
+<table><caption>Resultados de cada prueba</caption>
+<thead><tr><th>Escenario</th><th>Tandas</th><th>Privada</th><th>Pública</th><th>Éxitos 200</th><th>Rechazos 503</th><th>Fallos 502</th></tr></thead>
+<tbody></tbody></table>
+<footer><span id="msg" role="status">Las filas se conservan hasta que recargues o limpies la vista.</span><button id="clear" disabled>Limpiar vista</button></footer>
+</main></body></html>

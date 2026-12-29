@@ -1,10 +1,37 @@
-# Cloud bursting en directo
+# Cloud Bursting Lab
 
-**Grupo 3. Universidad de Granada, curso 2026/27.** La vista de aula compara cuatro escenarios y conserva el resultado de cada prueba. La pasarela y los dos servicios HTTP se ejecutan localmente y la segunda ruta ya está preparada. El ensayo no crea infraestructura, no necesita credenciales y no mide la red de un proveedor.
+Laboratorio interactivo desarrollado para la asignatura **Cloud Computing: Fundamentos e Infraestructuras** del Máster Universitario en Ingeniería Informática de la Universidad de Granada (Grupo 3, curso 2026/2027).
+
+**Autora:** Mercedes Lorenzo Aragón.
+
+## Introducción
+
+El *Cloud Bursting* es un modelo de ampliación de capacidad en arquitecturas de nube híbrida que permite utilizar recursos de una nube pública cuando la infraestructura privada alcanza su límite ante un pico de demanda.
+
+Este proyecto reproduce dicho comportamiento mediante un laboratorio interactivo desarrollado con Python y Docker Compose, permitiendo comprender visualmente cómo se distribuye la carga entre ambos entornos.
+
+## Arquitectura
+
+El laboratorio está compuesto por tres servicios:
+
+- **API Gateway:** recibe las peticiones, gestiona el enrutamiento y recopila las métricas.
+- **Nube privada:** infraestructura principal con capacidad para 3 peticiones simultáneas.
+- **Nube pública:** infraestructura complementaria con capacidad para 8 peticiones simultáneas, utilizada cuando se agota la capacidad privada.
+
+## Funcionalidades
+
+- Visualización interactiva de la distribución de carga entre ambas nubes.
+- Simulación de tráfico normal, picos de demanda y situaciones de sobrecarga.
+- Activación automática del Cloud Bursting y retorno al modo privado.
+- Comparación del comportamiento del sistema con y sin ampliación de capacidad.
+- Monitorización de peticiones, latencias, errores HTTP y eventos en tiempo real.
+- Pruebas de integración y experimentos reproducibles con exportación de resultados en CSV.
+
+> El laboratorio emula ambos entornos cloud de forma local mediante servicios HTTP reales y capacidad preaprovisionada. No requiere cuentas en proveedores cloud, credenciales ni contratación de infraestructura.
 
 ## Arranque recomendado en PowerShell
 
-Extraer el ZIP y abrir una terminal en la carpeta que contiene este archivo. Hace falta Python 3.10 o posterior. El código usa únicamente la biblioteca estándar.
+Clonar el repositorio o descargarlo como ZIP y abrir una terminal en la carpeta raíz del proyecto. Hace falta Python 3.10 o posterior. El código usa únicamente la biblioteca estándar.
 
 ```powershell
 py -3 --version
